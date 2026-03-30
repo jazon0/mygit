@@ -8,9 +8,9 @@ def init():
     else:
         try:
             (repo / "objects").mkdir(parents=True)
-            Path('.mygit/refs/heads').mkdir(parents=True)
-            Path('.mygit/HEAD').write_text("ref: refs/heads/main\n")
-            Path('.mygit/index').write_text("{}")
+            (repo / "refs/heads").mkdir(parents=True)
+            (repo / "HEAD").write_text("ref: refs/heads/main\n")
+            (repo / "index").write_text("{}")
             print("directory succesfully initialised")
         except Exception as e:
             print(f"Error when initialising: {e}")
